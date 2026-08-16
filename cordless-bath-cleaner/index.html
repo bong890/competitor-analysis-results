@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>무선전동욕실청소기 고객 조사 결과</title>
+  <style>
+    :root{--ink:#18201c;--muted:#66716b;--paper:#fff;--bg:#f1f4ef;--line:#dce4de;--green:#126b4f;--green-soft:#e2f2eb;--lime:#e6f879;--blue:#eaf0ff;--violet:#f3edfa;--amber:#fff2c7;--red:#fff0ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;line-height:1.65}a{color:var(--green);text-underline-offset:3px}.layout{display:grid;grid-template-columns:280px minmax(0,900px);gap:26px;width:min(1230px,calc(100% - 36px));margin:auto;padding:24px 0 64px;align-items:start}.sidebar{position:sticky;top:18px;display:grid;gap:14px}.card,.header,.section,.finding{background:var(--paper);border:1px solid var(--line);border-radius:18px}.card{padding:17px}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:#fff}.status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 9px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:850}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}.label{margin:0 0 10px;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px;border-radius:12px;background:#f6f8f5}.metric strong{display:block;font-size:22px;line-height:1.1}.metric span{color:var(--muted);font-size:11px}nav{display:grid;gap:4px}nav a{min-height:42px;display:flex;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);font-size:13px;font-weight:800;text-decoration:none}nav a:hover,nav a:focus-visible{background:var(--green-soft);color:var(--green);outline:none}.print{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:850;cursor:pointer}.print:hover{background:var(--green)}main{min-width:0;display:grid;gap:18px}.header{padding:clamp(24px,5vw,46px)}.eyebrow{margin:0 0 8px;color:var(--green);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}h1{margin:0;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.055em;text-wrap:balance}.lead{max-width:760px;margin:18px 0 0;color:var(--muted);font-size:17px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.meta span{padding:7px 10px;border-radius:999px;background:#f3f6f2;color:var(--muted);font-size:12px;font-weight:750}.notice{padding:17px 18px;border-radius:14px;background:var(--amber);color:#4e431d}.section{padding:clamp(20px,4vw,34px);scroll-margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.section-head h2{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.04em}.section-head p{margin:0;color:var(--muted);font-size:13px}.findings{display:grid;gap:14px}.finding{padding:20px}.finding-top{display:flex;justify-content:space-between;gap:18px;align-items:start}.rank{color:var(--green);font-size:11px;font-weight:900;letter-spacing:.08em}.finding h3{margin:4px 0 8px;font-size:22px;line-height:1.25;letter-spacing:-.025em}.confidence{flex:none;padding:6px 9px;border-radius:999px;background:var(--amber);font-size:11px;font-weight:850}.summary{margin:0;color:var(--muted)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.fact{padding:12px;border-radius:12px;background:#f6f8f5}.fact b{display:block;font-size:12px}.fact span{color:var(--muted);font-size:13px}.inference{padding:14px;border-radius:12px;background:var(--violet);color:#503b67}.inference b{display:block;font-size:12px}.evidence-list{display:grid;gap:9px;margin-top:16px}.evidence{padding-top:13px;border-top:1px solid var(--line)}.evidence a{font-weight:850}.evidence p{margin:6px 0;color:var(--muted);font-size:14px}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{padding:4px 7px;border-radius:7px;background:#eef1ef;color:var(--muted);font-size:10px;font-weight:850}.tag.comment{background:var(--green-soft);color:var(--green)}.tag.snippet{background:var(--blue);color:#3157a5}.wtp{padding:20px;border-radius:14px;background:var(--red)}.wtp strong{display:block;margin-bottom:5px;font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hypothesis{padding:15px;border-radius:14px;background:#f6f8f5}.hypothesis b{display:block}.hypothesis small{color:var(--green);font-weight:850}.limits{margin:0;padding-left:20px}.limits li{margin:8px 0;color:var(--muted)}.footer{padding:8px 4px;color:var(--muted);font-size:12px}
+    @media(max-width:880px){.layout{grid-template-columns:1fr;width:min(760px,calc(100% - 24px))}.sidebar{position:static;grid-template-columns:1fr 1fr}.sidebar .brand-card{grid-column:1/-1}.facts,.grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.layout{width:min(100% - 16px,760px);padding-top:8px}.sidebar{grid-template-columns:1fr}.sidebar .brand-card{grid-column:auto}.finding-top,.section-head{display:block}.confidence{display:inline-block;margin-top:8px}}
+    @media print{body{background:#fff}.layout{display:block;width:100%;padding:0}.sidebar{display:none}main{display:block}.header,.section{border:0;padding:18px 0}.finding{break-inside:avoid}a{color:#000;text-decoration:none}a:after{content:" (" attr(href) ")";font-size:9pt;font-weight:400}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" aria-label="결과 탐색">
+    <section class="card brand-card"><div class="brand"><div class="mark">N</div><span>네움 고객 리서치</span></div><div class="status">조사 완료 · 근거 있음</div></section>
+    <section class="card"><p class="label">조사 규모</p><div class="metrics"><div class="metric"><strong>9</strong><span>실행 질의</span></div><div class="metric"><strong>72</strong><span>분석 근거</span></div><div class="metric"><strong>72</strong><span>고유 URL</span></div><div class="metric"><strong>3</strong><span>고객군</span></div></div></section>
+    <section class="card"><p class="label">바로가기</p><nav><a href="#groups">핵심 고객군</a><a href="#wtp">지불 의향</a><a href="#ideas">제품 가설</a><a href="#limits">근거 한계</a></nav></section>
+    <button class="print" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+  </aside>
+
+  <main>
+    <header class="header"><p class="eyebrow">Customer pain evidence report</p><h1>무선전동욕실청소기</h1><p class="lead">허리를 펴고 청소하려는 기대가 손목·팔의 회전 제어 부담으로 이동할 수 있고, 표면별 성능 차이와 스크래치·약품 비산·헤드 교체 부담이 구매 실패를 만드는 핵심 신호로 나타났습니다.</p><div class="meta"><span>2단계 조사</span><span>NAVER 블로그·카페</span><span>YouTube 공개 댓글</span><span>2026-08-16 실행</span></div></header>
+    <div class="notice"><strong>중요:</strong> 이번 조사에서는 확인 가능한 YouTube 자막이 없었습니다. 강한 부정 댓글 여러 개가 동일 영상에 집중되어 있어 독립 근거로 과대평가하지 않았습니다.</div>
+
+    <section class="section" id="groups">
+      <div class="section-head"><h2>근거가 반복된 고객군</h2><p>확인 댓글·검색 요약·추론을 구분했습니다.</p></div>
+      <div class="findings">
+        <article class="finding">
+          <div class="finding-top"><div><div class="rank">CUSTOMER GROUP 01</div><h3>허리 부담을 줄이려다 손목·팔 부담을 걱정하는 고객</h3></div><span class="confidence">신뢰도 중간</span></div>
+          <p class="summary">쭈그려 앉는 바닥 청소는 피하고 싶지만 회전력을 잡느라 손목과 팔에 힘이 들거나 약품이 튀는 상황을 걱정합니다.</p>
+          <div class="facts"><div class="fact"><b>기존 고통</b><span>쭈그린 자세, 허리·무릎 부담, 반복 문지르기</span></div><div class="fact"><b>새로운 고통</b><span>회전 반력, 손목·팔 피로, 세제 비산</span></div></div>
+          <div class="inference"><b>분석 추론</b>최대 회전수보다 저속 제어성, 무게 균형, 그립, 회전 반력과 약품 비산 억제가 중요할 가능성이 있습니다.</div>
+          <div class="evidence-list">
+            <div class="evidence"><a href="https://www.youtube.com/watch?v=w1U3piq_CiU&lc=UgzfQz_gQQ9YSlqruP14AaABAg" target="_blank" rel="noopener noreferrer">회전력이 세고 유리에 스크래치가 생겼다는 사용 댓글</a><p>“도는 힘이 세서 힘이 들고 유리는 스크래치가 생김.”</p><div class="tags"><span class="tag comment">확인된 공개 댓글</span><span class="tag">YouTube</span></div></div>
+            <div class="evidence"><a href="https://cafe.naver.com/trendcollective/557" target="_blank" rel="noopener noreferrer">허리는 편하지만 손목과 팔의 힘이 필요하다는 설명</a><p>긴 손잡이가 모든 신체 부담을 없애는 것은 아니라는 신호입니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+            <div class="evidence"><a href="https://cafe.naver.com/goodgart/137" target="_blank" rel="noopener noreferrer">강한 회전으로 락스물이 튈 수 있다는 설명</a><p>회전 속도와 액체 비산 안전의 상충 가능성을 보여줍니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+            <div class="evidence"><a href="https://www.youtube.com/watch?v=CZMWRumABx0" target="_blank" rel="noopener noreferrer">쭈그려 바닥을 문지를 때 허리가 아픈 상황</a><p>제품 추천형 영상 설명이므로 관절 보호 효능의 증거는 아닙니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">YouTube</span></div></div>
+          </div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-top"><div><div class="rank">CUSTOMER GROUP 02</div><h3>광고 기대와 실제 바닥 성능 차이로 후회하는 고객</h3></div><span class="confidence">신뢰도 중간 이하</span></div>
+          <p class="summary">기기가 수동 솔질을 대신할 것으로 기대하지만 바닥에서는 일반 솔보다 별로이고, 특정 좁은 부위에서만 편하다는 사용 신호가 있습니다.</p>
+          <div class="facts"><div class="fact"><b>실패 표현</b><span>“사고 제일 후회”, “일반 솔이 낫다”</span></div><div class="fact"><b>제한적 적합</b><span>변기 물구멍처럼 손이 닿기 어려운 부위</span></div></div>
+          <div class="inference"><b>분석 추론</b>욕실 전체 자동 청소보다 어떤 표면·오염·헤드 조합에서 수동 솔보다 실제로 나은지와 실패 조건을 공개해야 합니다.</div>
+          <div class="evidence-list">
+            <div class="evidence"><a href="https://www.youtube.com/watch?v=w1U3piq_CiU&lc=UgxaR86usGpaI53dfmF4AaABAg" target="_blank" rel="noopener noreferrer">바닥은 별로지만 변기 물구멍은 편했다는 사용 댓글</a><p>표면과 부위에 따라 체감 성능이 크게 달라지는 직접 신호입니다.</p><div class="tags"><span class="tag comment">확인된 공개 댓글</span><span class="tag">YouTube</span></div></div>
+            <div class="evidence"><a href="https://www.youtube.com/watch?v=w1U3piq_CiU&lc=UgyqqR0LaMbISA3QwzR4AaABAg" target="_blank" rel="noopener noreferrer">리뷰를 본 뒤 구매하지 않기로 했다는 댓글</a><p>성능 실패 정보가 구매 전환을 막는 행동 신호입니다.</p><div class="tags"><span class="tag comment">확인된 공개 댓글</span><span class="tag">구매 포기</span></div></div>
+            <div class="evidence"><a href="https://blog.naver.com/wsg3326/224379886880" target="_blank" rel="noopener noreferrer">청소를 대신하기보다 문지르기를 보조한다는 설명</a><p>자동 청소 기대와 실제 보조 도구의 역할을 구분합니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">NAVER 블로그</span></div></div>
+            <div class="evidence"><a href="https://cafe.naver.com/pcgage/53131" target="_blank" rel="noopener noreferrer">바닥·세면대 구석 청소의 기존 번거로움</a><p>제품 도입 전 작업 시간과 접근성 문제가 있었음을 설명합니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+          </div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-top"><div><div class="rank">CUSTOMER GROUP 03</div><h3>표면별 헤드 교체와 구석 관리가 번거로운 고객</h3></div><span class="confidence">신뢰도 중간 이하</span></div>
+          <p class="summary">타일, 줄눈, 유리, 욕조, 세면대, 변기를 한 기기로 청소하려 하지만 표면마다 헤드를 골라 교체·세척·건조·보관해야 합니다.</p>
+          <div class="facts"><div class="fact"><b>작업 분절</b><span>표면별 헤드 선택과 교체</span></div><div class="fact"><b>실패 위험</b><span>잘못된 조합의 스크래치·비산</span></div></div>
+          <div class="inference"><b>분석 추론</b>헤드 개수보다 표면별 명확한 표시, 잘못된 결합 방지, 한 손 교체, 세척·건조 거치대가 중요할 수 있습니다.</div>
+          <div class="evidence-list">
+            <div class="evidence"><a href="https://cafe.naver.com/onlygame/98609" target="_blank" rel="noopener noreferrer">표면마다 다른 브러시가 필요하다는 설명</a><p>타일·유리·세면대·변기·바닥에 맞춰 헤드를 바꾸는 구조입니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+            <div class="evidence"><a href="https://cafe.naver.com/vhdh77/1444" target="_blank" rel="noopener noreferrer">도구를 교체해야 하는 번거로움</a><p>높은 곳과 구석을 처리하면서 도구 교체가 추가 작업이 된다는 설명입니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+            <div class="evidence"><a href="https://cafe.naver.com/smclan01/2260" target="_blank" rel="noopener noreferrer">타일 틈새·변기 구석과 헤드 교체 방식</a><p>손이 닿지 않는 부위 접근과 딸깍 방식의 헤드 교체를 설명합니다.</p><div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">게시일 미확인</span></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="wtp"><div class="section-head"><h2>직접 지불 의향</h2><p>구매 관심과 가격 수용을 분리했습니다.</p></div><div class="wtp"><strong>직접 프리미엄 지불 의향 근거 0개</strong>“비싸도”, “돈을 더 주고”, 가격과 관계없이 구매하겠다는 근거는 발견되지 않았습니다. 오히려 확인된 행동은 제품 후회와 구매 포기 쪽이 더 선명했습니다.</div></section>
+
+    <section class="section" id="ideas"><div class="section-head"><h2>검증할 제품 가설</h2><p>실제 시험 전에는 효능으로 표현할 수 없습니다.</p></div><div class="grid">
+      <div class="hypothesis"><b>제어 가능한 회전력</b><span>저속·고속별 회전 반력과 손목 부담 비교</span><br><small>hypothesis · requires_validation=true</small></div>
+      <div class="hypothesis"><b>표면 안전성</b><span>타일·줄눈·유리·아크릴·도기별 권장 헤드 표시</span><br><small>hypothesis · requires_validation=true</small></div>
+      <div class="hypothesis"><b>비산 억제</b><span>물·세제·락스 조건에서 액체가 튀는 범위 검증</span><br><small>hypothesis · requires_validation=true</small></div>
+      <div class="hypothesis"><b>정직한 용도 비교</b><span>바닥·변기·유리에서 수동 솔 대비 시간과 결과 공개</span><br><small>hypothesis · requires_validation=true</small></div>
+    </div></section>
+
+    <section class="section" id="limits"><div class="section-head"><h2>근거 한계</h2><p>결론을 과장하지 않기 위한 주의사항입니다.</p></div><ul class="limits"><li>NAVER 근거 대부분은 원문 전체가 아닌 검색 결과 요약입니다.</li><li>NAVER 카페 근거 46개는 게시일이 없어 최근 12개월 여부를 확인하지 못했습니다.</li><li>이번 조사에서 확인 가능한 YouTube 자막은 0개였습니다.</li><li>강한 부정 댓글 여러 개가 동일 영상에 집중되어 있어 독립 출처로 과대평가하지 않았습니다.</li><li>명시적 광고·할인·구매 유도 19개를 제외했지만 표시 없는 상업성 콘텐츠는 남을 수 있습니다.</li><li>“관절 보호”, “스크래치 없음”, “모든 물때 제거”는 실제 시험 없이 주장할 수 없습니다.</li></ul></section>
+    <p class="footer">원본 자료: report.md · seed.json · queries.json · evidence.json / 로컬 브라우저 결과 페이지</p>
+  </main>
+</div>
+</body>
+</html>

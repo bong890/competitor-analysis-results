@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>물기제거행주 고객 불편 조사 결과</title>
+  <style>
+    :root {
+      --ink: #18201c;
+      --muted: #65716a;
+      --paper: #ffffff;
+      --canvas: #f1f4ef;
+      --line: #dce4de;
+      --green: #126b4f;
+      --green-soft: #e2f2eb;
+      --lime: #e6f879;
+      --blue-soft: #eaf0ff;
+      --violet-soft: #f3edfa;
+      --amber: #fff2c7;
+      --red-soft: #fff0ef;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 284px minmax(0, 900px);
+      gap: 26px;
+      width: min(1240px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 24px 0 64px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .brand,
+    .side-card,
+    .report-header,
+    .section,
+    .finding {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .brand { padding: 18px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    .side-card { padding: 16px; }
+    .side-label { margin: 0 0 10px; color: var(--muted); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric { padding: 10px; border-radius: 12px; background: #f6f8f5; }
+    .metric strong { display: block; font-size: 22px; line-height: 1.1; }
+    .metric span { color: var(--muted); font-size: 11px; }
+
+    nav { display: grid; gap: 4px; }
+    nav a {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { background: var(--green-soft); color: var(--green); outline: none; }
+
+    .print-button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ink);
+      color: white;
+      font: inherit;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--green); }
+    .print-button:focus-visible { outline: 3px solid rgba(18, 107, 79, .25); outline-offset: 2px; }
+
+    main { min-width: 0; display: grid; gap: 18px; }
+
+    .report-header { padding: clamp(24px, 5vw, 46px); }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(34px, 6vw, 62px); line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
+    .summary-copy { max-width: 720px; margin: 18px 0 0; color: var(--muted); font-size: 17px; text-wrap: pretty; }
+    .header-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .header-meta span { padding: 7px 10px; border-radius: 999px; background: #f3f6f2; color: var(--muted); font-size: 12px; font-weight: 750; }
+
+    .notice {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--amber);
+      color: #4e431d;
+      font-size: 14px;
+    }
+
+    .section { padding: clamp(20px, 4vw, 34px); scroll-margin-top: 18px; }
+    .section-heading { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.04em; line-height: 1.15; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .finding-list { display: grid; gap: 14px; }
+    .finding { padding: 20px; }
+    .finding-top { display: flex; justify-content: space-between; gap: 18px; align-items: start; }
+    .rank { color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+    .finding h3 { margin: 4px 0 8px; font-size: 22px; line-height: 1.25; letter-spacing: -.025em; }
+    .confidence { flex: none; padding: 6px 9px; border-radius: 999px; background: var(--amber); font-size: 11px; font-weight: 850; }
+    .finding-summary { margin: 0; color: var(--muted); }
+
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+    .fact { padding: 12px; border-radius: 12px; background: #f6f8f5; }
+    .fact b { display: block; margin-bottom: 3px; font-size: 12px; }
+    .fact span { color: var(--muted); font-size: 13px; }
+
+    .inference { margin: 14px 0 0; padding: 14px; border-radius: 12px; background: var(--violet-soft); color: #503b67; }
+    .inference b { display: block; margin-bottom: 3px; font-size: 12px; }
+
+    .evidence-list { display: grid; gap: 9px; margin-top: 16px; }
+    .evidence {
+      padding: 13px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .evidence:first-child { border-top: 0; }
+    .evidence a { font-weight: 850; }
+    .evidence p { margin: 6px 0; color: var(--muted); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: 850; }
+    .tag.transcript, .tag.comment { background: var(--green-soft); color: var(--green); }
+    .tag.snippet { background: var(--blue-soft); color: #3157a5; }
+    .tag.inference-tag { background: var(--violet-soft); color: #6d48a2; }
+    .tag.unknown { background: #eef1ef; color: var(--muted); }
+
+    .wtp-empty { padding: 20px; border-radius: 14px; background: var(--red-soft); }
+    .wtp-empty strong { display: block; margin-bottom: 5px; font-size: 18px; }
+
+    .hypothesis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hypothesis { padding: 15px; border-radius: 14px; background: #f6f8f5; }
+    .hypothesis b { display: block; margin-bottom: 5px; }
+    .hypothesis small { color: var(--green); font-weight: 850; }
+
+    .limitations { margin: 0; padding-left: 20px; }
+    .limitations li { margin: 8px 0; color: var(--muted); }
+
+    .footer { padding: 8px 4px; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; width: min(760px, calc(100% - 24px)); }
+      .sidebar { position: static; grid-template-columns: 1fr 1fr; }
+      .sidebar .brand { grid-column: 1 / -1; }
+      .facts, .hypothesis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .layout { width: min(100% - 16px, 760px); padding-top: 8px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .sidebar .brand { grid-column: auto; }
+      .finding-top, .section-heading { display: block; }
+      .confidence { display: inline-block; margin-top: 8px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { background: white; }
+      .layout { display: block; width: 100%; padding: 0; }
+      .sidebar { display: none; }
+      main { display: block; }
+      .report-header, .section { border: 0; break-inside: avoid; padding: 18px 0; }
+      .finding { break-inside: avoid; }
+      a { color: black; text-decoration: none; }
+      a::after { content: " (" attr(href) ")"; font-size: 9pt; font-weight: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="조사 결과 탐색">
+      <section class="brand">
+        <div class="brand-row"><div class="mark">N</div><span>네움 고객 리서치</span></div>
+        <div class="status">조사 완료 · 근거 있음</div>
+      </section>
+
+      <section class="side-card">
+        <p class="side-label">조사 규모</p>
+        <div class="metrics">
+          <div class="metric"><strong>9</strong><span>실행 질의</span></div>
+          <div class="metric"><strong>140</strong><span>분석 근거</span></div>
+          <div class="metric"><strong>127</strong><span>고유 URL</span></div>
+          <div class="metric"><strong>3</strong><span>채택 고객군</span></div>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <p class="side-label">바로가기</p>
+        <nav>
+          <a href="#conclusions">핵심 고객군</a>
+          <a href="#wtp">지불 의향</a>
+          <a href="#hypotheses">제품 가설</a>
+          <a href="#limitations">근거 한계</a>
+        </nav>
+      </section>
+
+      <button class="print-button" type="button" onclick="window.print()">보고서 인쇄 / PDF 저장</button>
+    </aside>
+
+    <main>
+      <header class="report-header">
+        <p class="eyebrow">Customer pain evidence report</p>
+        <h1>물기제거행주</h1>
+        <p class="summary-copy">고객의 핵심 불편은 단순 흡수력이 아니라, 닦은 뒤 남는 물자국과 재작업, 젖은 행주의 냄새·건조 관리, 일회용 닦개 소비 부담으로 모였습니다.</p>
+        <div class="header-meta">
+          <span>2단계 자동 조사</span>
+          <span>NAVER 블로그·카페</span>
+          <span>YouTube 자막·댓글</span>
+          <span>2026-08-16 실행</span>
+        </div>
+      </header>
+
+      <div class="notice"><strong>해석 원칙:</strong> 검색 결과 요약은 원문 전체가 아닙니다. 제품 성능과 프리미엄 가격 적합성은 공개 근거만으로 확정하지 않았습니다.</div>
+
+      <section class="section" id="conclusions">
+        <div class="section-heading">
+          <h2>근거가 반복된 고객군</h2>
+          <p>사실·검색 요약·분석 추론을 분리했습니다.</p>
+        </div>
+
+        <div class="finding-list">
+          <article class="finding">
+            <div class="finding-top">
+              <div><div class="rank">CUSTOMER GROUP 01</div><h3>물자국 때문에 여러 번 다시 닦는 고객</h3></div>
+              <span class="confidence">신뢰도 중간</span>
+            </div>
+            <p class="finding-summary">설거지 후 싱크대·거울·창문에 남은 물자국 때문에 일반 행주나 물티슈로 반복해서 닦는 상황입니다.</p>
+            <div class="facts">
+              <div class="fact"><b>현재 대안</b><span>일반 면행주, 물티슈, 극세사 행주</span></div>
+              <div class="fact"><b>반복 손실</b><span>재작업 시간, 닦는 동작, 손목 부담</span></div>
+            </div>
+            <div class="inference"><b>분석 추론</b>구매 과업은 “흡수력이 좋다”보다 한 번 닦은 뒤 물자국과 잔류 수분이 얼마나 남는지를 확인하는 데 가깝습니다.</div>
+            <div class="evidence-list">
+              <div class="evidence">
+                <a href="https://www.youtube.com/watch?v=BveGZMEex30" target="_blank" rel="noopener noreferrer">물티슈로 닦은 뒤 물자국이 남은 상황</a>
+                <p>“물티슈로 힘들게 다했더니 물자국 남아서 더 지저분해진” 상황을 설명합니다.</p>
+                <div class="tags"><span class="tag transcript">확인된 자막</span><span class="tag">YouTube</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://www.youtube.com/watch?v=D8zgFuBbMHw" target="_blank" rel="noopener noreferrer">여러 번 문지르는 청소 시간 부담</a>
+                <p>여러 번 문지르지 않아 청소 시간이 줄었다는 제품 추천형 자막입니다. 효능 증명이 아니라 기존 반복 동작의 간접 신호입니다.</p>
+                <div class="tags"><span class="tag transcript">확인된 자막</span><span class="tag">YouTube</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://blog.naver.com/khj2370/224267286774" target="_blank" rel="noopener noreferrer">마른 뒤 생기는 물자국과 재작업</a>
+                <p>남는 물기와 마른 뒤 물자국 때문에 여러 번 다시 닦는 번거로움을 설명합니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">NAVER 블로그</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://cafe.naver.com/incheonseafishing/2808" target="_blank" rel="noopener noreferrer">일반 면행주 대비 닦는 동작과 손목 부담</a>
+                <p>닦는 동작이 짧아지고 손목 부담이 줄었다는 설명입니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag unknown">게시일 미확인</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <div class="finding-top">
+              <div><div class="rank">CUSTOMER GROUP 02</div><h3>냄새와 건조 관리에 지친 고객</h3></div>
+              <span class="confidence">신뢰도 중간</span>
+            </div>
+            <p class="finding-summary">하루에도 여러 번 쓴 행주를 헹구고 짜고 펼쳐 말리거나 삶아야 하며, 충분히 마르지 않으면 쉰내와 얼룩이 되돌아오는 상황입니다.</p>
+            <div class="facts">
+              <div class="fact"><b>현재 대안</b><span>삶기, 베이킹소다 담금, 완전 건조, 잦은 교체</span></div>
+              <div class="fact"><b>반복 손실</b><span>관리 시간, 교체 부담, 위생 불안</span></div>
+            </div>
+            <div class="inference"><b>분석 추론</b>흡수량 외에도 헹굼 용이성, 짜낸 뒤 잔류 수분, 완전 건조 시간, 반복 사용 후 냄새·얼룩 잔존을 함께 검증해야 합니다.</div>
+            <div class="evidence-list">
+              <div class="evidence">
+                <a href="https://www.youtube.com/watch?v=-keTd2cZ2fU" target="_blank" rel="noopener noreferrer">삶아도 되돌아오는 쉰내와 건조 문제</a>
+                <p>젖은 상태, 반복되는 쉰내, 완전 건조와 잘 마르는 구조의 중요성을 설명합니다. 세균 관련 표현은 시험 자료가 아닌 콘텐츠 내 주장입니다.</p>
+                <div class="tags"><span class="tag transcript">확인된 자막</span><span class="tag">YouTube</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://blog.naver.com/pdmho92/224377428368" target="_blank" rel="noopener noreferrer">하루에도 여러 번 사용하는 행주의 냄새 관리</a>
+                <p>싱크대 주변 물기를 정리할 때 자주 사용하는 주방 행주의 냄새 관리 상황입니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">NAVER 블로그</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://cafe.naver.com/2022star/65680" target="_blank" rel="noopener noreferrer">짜고 펼쳐 말리는 관리 과정</a>
+                <p>젖은 채로 뭉쳐두면 냄새가 날 수 있어 최대한 짜서 펼쳐 말리라는 설명입니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag unknown">게시일 미확인</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://blog.naver.com/bzt0up5mxri75xwb8lv/224376244358" target="_blank" rel="noopener noreferrer">장마철 건조와 물기 처리 부담</a>
+                <p>습한 날씨에 식기가 제대로 마르지 않아 물기 처리 과정이 곤욕이었다는 설명입니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag">NAVER 블로그</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <div class="finding-top">
+              <div><div class="rank">CUSTOMER GROUP 03</div><h3>일회용 닦개 소비를 줄이고 싶은 고객</h3></div>
+              <span class="confidence">신뢰도 중간 이하</span>
+            </div>
+            <p class="finding-summary">행주 냄새와 세척 관리가 싫어 물티슈·키친타월로 이동하지만, 소비량과 쓰레기, 반복 구매 부담이 늘어나는 상황입니다.</p>
+            <div class="facts">
+              <div class="fact"><b>현재 대안</b><span>물티슈, 키친타월, 빨아 쓰는 행주, 스펀지 행주</span></div>
+              <div class="fact"><b>근거 한계</b><span>판매 목적 가능성이 높고 장기 비용 비교가 없음</span></div>
+            </div>
+            <div class="inference"><b>분석 추론</b>절감액을 단정하기보다 반복 사용 가능 횟수, 제품 수명, 세척 비용을 포함한 1회 사용 비용을 공개하는 편이 안전합니다.</div>
+            <div class="evidence-list">
+              <div class="evidence">
+                <a href="https://www.youtube.com/watch?v=2sOIlLUpIEY" target="_blank" rel="noopener noreferrer">물티슈 소비와 쓰레기·비용 부담</a>
+                <p>물티슈를 많이 사용하다 다회용 행주로 이동한 뒤 소비와 쓰레기가 줄었다는 설명입니다.</p>
+                <div class="tags"><span class="tag transcript">확인된 자막</span><span class="tag">YouTube</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://www.youtube.com/watch?v=kyOWdZgsZBc" target="_blank" rel="noopener noreferrer">행주 관리 대신 키친타월을 쓰는 상황</a>
+                <p>행주를 삶고 말리는 과정이 번거로워 키친타월을 사용한다는 제품 판매형 자막입니다.</p>
+                <div class="tags"><span class="tag transcript">확인된 자막</span><span class="tag">YouTube</span></div>
+              </div>
+              <div class="evidence">
+                <a href="https://cafe.naver.com/15802/38990" target="_blank" rel="noopener noreferrer">오염 정도에 따라 돌려 쓰는 행주</a>
+                <p>식기에서 창틀·바닥 순으로 용도를 바꿔 낭비를 줄였다는 설명입니다.</p>
+                <div class="tags"><span class="tag snippet">검색 결과 요약</span><span class="tag unknown">게시일 미확인</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="wtp">
+        <div class="section-heading"><h2>직접 지불 의향</h2><p>구매 관심과 프리미엄 가격 수용을 구분했습니다.</p></div>
+        <div class="wtp-empty">
+          <strong>직접 프리미엄 지불 의향 근거 0개</strong>
+          “비싸도”, “돈을 더 주고”, 가격과 관계없이 구매하겠다는 신뢰할 만한 표현은 발견되지 않았습니다. 따라서 프리미엄 가격을 받을 수 있다는 결론은 내리지 않았습니다.
+        </div>
+        <div class="evidence-list">
+          <div class="evidence">
+            <a href="https://www.youtube.com/watch?v=2sOIlLUpIEY&lc=UgzaPT2SPlHSDdPNYFx4AaABAg" target="_blank" rel="noopener noreferrer">“편리하고 깔끔한 게 하나 사고 싶다”</a>
+            <p>구매 관심 신호이며 프리미엄 가격 수용 근거는 아닙니다.</p>
+            <div class="tags"><span class="tag comment">확인된 공개 댓글</span><span class="tag">간접 구매 행동</span></div>
+          </div>
+          <div class="evidence">
+            <a href="https://www.youtube.com/watch?v=-keTd2cZ2fU&lc=UgziBqUDJ87NrbHniwx4AaABAg" target="_blank" rel="noopener noreferrer">“지난번에 샀는데 너무 좋다”</a>
+            <p>이전 구매와 만족 표현이지만 가격 수용 범위는 알 수 없습니다.</p>
+            <div class="tags"><span class="tag comment">확인된 공개 댓글</span><span class="tag">간접 구매 행동</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="hypotheses">
+        <div class="section-heading"><h2>검증할 제품 가설</h2><p>모두 실제 시험 전에는 효능 표현으로 사용할 수 없습니다.</p></div>
+        <div class="hypothesis-grid">
+          <div class="hypothesis"><b>잔류 수분·물자국 비교</b><span>동일 물 양과 동일 압력에서 한 번 닦은 뒤 결과를 비교합니다.</span><br><small>hypothesis · requires_validation=true</small></div>
+          <div class="hypothesis"><b>세척·건조 관리 비교</b><span>헹굼 시간, 짜낸 뒤 잔류 수분, 완전 건조 시간을 측정합니다.</span><br><small>hypothesis · requires_validation=true</small></div>
+          <div class="hypothesis"><b>반복 세척 내구성</b><span>반복 세척 전후 흡수량, 크기, 형태, 표면 변화를 공개합니다.</span><br><small>hypothesis · requires_validation=true</small></div>
+          <div class="hypothesis"><b>1회 사용 비용</b><span>제품 수명과 세척 비용을 포함해 일회용 닦개와 비교합니다.</span><br><small>hypothesis · requires_validation=true</small></div>
+        </div>
+      </section>
+
+      <section class="section" id="limitations">
+        <div class="section-heading"><h2>근거 한계</h2><p>결론을 과장하지 않기 위한 주의사항입니다.</p></div>
+        <ul class="limitations">
+          <li>NAVER 블로그·카페 자료 대부분은 원문 전체가 아닌 검색 결과 요약입니다.</li>
+          <li>NAVER 카페 자료는 게시일이 제공되지 않는 경우가 많아 최근 12개월 여부를 확정할 수 없습니다.</li>
+          <li>YouTube 자막에는 자동 인식 오류가 있고 제품 판매 목적의 영상이 섞여 있을 수 있습니다.</li>
+          <li>명시적 광고·구매 유도 자료는 제외했지만 표시가 없는 상업성 콘텐츠까지 완전히 판별하지는 못했습니다.</li>
+          <li>항균, 세균 감소, 냄새 방지, 비용 절감 수치는 별도 시험 없이 주장할 수 없습니다.</li>
+        </ul>
+      </section>
+
+      <p class="footer">원본 조사 파일: report.md · seed.json · queries.json · evidence.json / 이 페이지는 현재 물기제거행주 조사 결과를 보기 위한 로컬 브라우저 보고서입니다.</p>
+    </main>
+  </div>
+</body>
+</html>
